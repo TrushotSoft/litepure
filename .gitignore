@@ -1,0 +1,11 @@
+node_modules/
+target/
+dist/
+dist_old*/
+build/
+*.log
+.DS_Store
+Thumbs.db
+src-tauri/models/*.onnx
+src-tauri/models/onnxruntime/
+src-tauri/gen/
