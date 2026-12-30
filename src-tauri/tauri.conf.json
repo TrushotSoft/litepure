@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "轻净 LitePure",
+  "version": "1.2.0",
+  "identifier": "com.qunxiang.litepure",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1425",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "轻净 LitePure",
+        "width": 960,
+        "height": 700,
+        "minHeight": 700,
+        "center": true,
+        "resizable": false,
+        "decorations": false,
+        "dragDropEnabled": true,
+        "backgroundColor": "#FFFFFFFF"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "targets": [],
+    "category": "Utility",
+    "shortDescription": "本地一键抠图",
+    "publisher": "群像设计工作室",
+    "copyright": "© 群像设计工作室",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ]
+  }
+}

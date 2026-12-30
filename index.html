@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>轻净 LitePure</title>
+  <link rel="icon" href="/app-icon.png" />
+</head>
+<body>
+  <!-- LitePure 窗口 -->
+  <div class="win">
+    <div class="titlebar" data-tauri-drag-region>
+      <div class="logo"><img src="/app-icon.png" alt="" /></div>
+      <div class="app-name">轻净 LitePure</div>
+      <div class="tb-right">
+        <button class="icon-btn" id="btn-theme" title="切换亮/暗主题">
+          <svg id="tbMoon" class="hidden" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="tbSun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-about" title="版权信息">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </button>
+        <div class="win-btns">
+          <button class="wb" id="btn-min" title="最小化"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+          <button class="wb close" id="btn-close" title="关闭"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 顶部工具栏 -->
+    <div class="cmd-bar">
+      <div class="left">
+        <button class="btn btn-secondary" id="btn-open">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          打开图片
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btn-reset">
+          <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+          重选
+        </button>
+      </div>
+      <div class="right">
+        <span class="badge badge-muted"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>内置 AI 引擎</span>
+      </div>
+    </div>
+
+    <div class="app-body">
+      <!-- 主拖入区 -->
+      <div class="dropzone" id="dz" tabindex="0" role="button" aria-label="打开图片">
+        <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>
+        <b>拖入图片，一键抠图</b>
+        <span>支持 JPG · PNG · WebP · BMP</span>
+      </div>
+
+      <!-- 读取图片后展开：预览对比 + 导出 -->
+      <div class="work hidden" id="work">
+        <div class="cmp" id="cmp" data-state="pending">
+          <div class="layer bg"><img id="img-src" alt="" /><span class="ph-tip">尚未载入图片</span></div>
+          <div class="layer fg" id="cmpFg"><img id="img-out" alt="" /></div>
+          <span class="tag-l"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>原图</span>
+          <span class="tag-r"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L21.5 12l-7.1 2.8L12 22l-2.4-7.2L2.5 12l7.1-2.8z"/></svg>抠图结果 · 透明底</span>
+          <div class="handle" id="cmpHandle" tabindex="0" role="slider" aria-label="原图与抠图结果对比" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="knob"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span></div>
+          <div class="zoom-hint"><span id="pureZoom" class="num">100%</span><span>滚轮缩放 · 拖动平移 · 双击复位</span></div>
+          <div class="busy"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>正在抠图…</div>
+        </div>
+
+        <!-- 边缘精修：羽化 / 阈值 / 去彩边（实时预览） -->
+        <div class="refine" id="refine">
+          <div class="refine-head">
+            <span class="refine-title"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 7.2L21.5 12l-7.1 2.8L12 22l-2.4-7.2L2.5 12l7.1-2.8z"/></svg>边缘精修</span>
+            <label class="check"><input type="checkbox" id="chk-defringe"><span class="box"></span>去彩边</label>
+          </div>
+          <div class="refine-row">
+            <div class="refine-label"><span>羽化</span><span class="refine-val" id="val-feather">0px</span></div>
+            <input type="range" id="rng-feather" min="0" max="20" step="1" value="0" />
+          </div>
+          <div class="refine-row">
+            <div class="refine-label"><span>边缘阈值</span><span class="refine-val" id="val-threshold">50%</span></div>
+            <input type="range" id="rng-threshold" min="0" max="100" step="1" value="50" />
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <!-- 底部信息行：文件名/大小在左，处理状态在右（文案由 main.ts 更新） -->
+          <div class="left">
+            <span class="file-meta" id="file-meta">—</span>
+            <span class="la-sep"></span>
+            <span id="result-note">等待处理</span>
+          </div>
+          <div class="right">
+            <button class="btn btn-secondary" id="btn-mask" disabled><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>导出蒙版</button>
+            <button class="btn btn-primary" id="btn-export" disabled><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>导出 PNG</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message 容器 -->
+  <div id="msgRoot"></div>
+
+  <!-- 浏览器演示用：无 Tauri 时加载本地图片做示例抠图，便于预览边缘精修 -->
+  <input type="file" id="fileInput" accept="image/*" class="hidden" />
+
+  <!-- 版权信息弹窗 -->
+  <div id="aboutModal" class="modal">
+    <div class="modal-mask" data-close></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="logo"><img src="/app-icon.png" alt="" /></span>
+        <h2>轻净 LitePure</h2>
+        <button class="icon-btn" data-close><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="about-rows">
+          <div class="about-row"><span class="k">名称</span><span id="ab-name">轻净 LitePure</span></div>
+          <div class="about-row"><span class="k">版本</span><span id="ab-ver">1.2.0</span></div>
+          <div class="about-row"><span class="k">版权</span><span id="ab-copy">© 群像设计工作室</span></div>
+        </div>
+        <div class="about-licenses">
+          <h3>开源项目致谢</h3>
+          <div class="lic-scroll"><ul id="licList"></ul></div>
+        </div>
+
+        <div class="about-licenses about-license-texts">
+          <h3>许可证全文</h3>
+          <div class="lic-texts" id="licTexts"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <a class="btn btn-secondary btn-sm" id="ab-site" href="https://www.qunxiang.com.cn/products/" target="_blank" rel="noopener">软件官网</a>
+        <button class="btn btn-primary btn-sm" data-close>确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
