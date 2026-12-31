@@ -4,7 +4,7 @@
 
 本地 AI 自动去除图片背景，可精修边缘并导出透明 PNG 或黑白蒙版。
 
-[下载最新版](https://github.com/TrushotSoft/litepure/releases/latest) · [更新日志](./CHANGELOG.md) · [反馈问题](https://github.com/TrushotSoft/litepure/issues) · [全部软件](https://www.qunxiang.com.cn/products/)
+[下载最新版](https://github.com/trushotsoft/litepure/releases/latest) · [更新日志](./CHANGELOG.md) · [反馈问题](https://github.com/trushotsoft/litepure/issues) · [全部软件](https://www.qunxiang.com.cn/products/)
 
 </div>
 
@@ -14,7 +14,7 @@
 
 ## 快速开始
 
-1. 打开[最新版发布页](https://github.com/TrushotSoft/litepure/releases/latest)，在 **Assets** 中下载以 `LitePure-setup-` 开头的安装包，双击运行并按向导完成安装。模型与运行时已内置，无需单独下载。
+1. 打开[最新版发布页](https://github.com/trushotsoft/litepure/releases/latest)，在 **Assets** 中下载以 `LitePure-setup-` 开头的安装包，双击运行并按向导完成安装。模型与运行时已内置，无需单独下载。
 2. 启动轻净，点「打开图片」或将图片拖入窗口，程序自动完成抠图。
 3. 拖动中间滑块对比原图与结果；滚轮缩放、拖动平移，双击画面复位。
 4. 边缘不理想时，在「边缘精修」中调整「边缘阈值」与「羽化」，并按需勾选「去彩边」，画面实时更新。
@@ -60,7 +60,7 @@
 
 ## 反馈
 
-请在 [Issues](https://github.com/TrushotSoft/litepure/issues) 中注明软件版本、系统版本、图片尺寸、操作步骤与报错原文。截图请遮盖客户资料，勿上传原始图片。
+请在 [Issues](https://github.com/trushotsoft/litepure/issues) 中注明软件版本、系统版本、图片尺寸、操作步骤与报错原文。截图请遮盖客户资料，勿上传原始图片。
 
 ## 许可
 
